@@ -12,7 +12,6 @@
   padding: 8px 12px;
   display: flex;
   gap: 30px;
-  align-items: center;
 }
 
 .tweetUser {
@@ -25,4 +24,5 @@
 .tweetText {
   font-size: 22px;
   margin: 0;
+  word-break: break-word;
 }

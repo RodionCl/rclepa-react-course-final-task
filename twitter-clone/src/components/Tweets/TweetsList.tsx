@@ -1,30 +1,18 @@
-import { useEffect, useState } from "react";
-import { useFetch } from "../../hooks/useFetch";
-import { BACK_URL } from "../../constants/config";
 import styles from "./Tweets.module.css";
 import TweetItem from "./TweetItem";
+import { Tweet } from "../../utils/tweets";
 
-interface Tweet {
-  id: string;
-  author_id: string;
-  text: string;
+interface TweetsListProps {
+  tweets: Tweet[];
+  loading: boolean;
+  error: string | null;
 }
 
-export default function TweetsList() {
-  const [tweets, setTweets] = useState<Tweet[]>([]);
-  const { fetchData, loading, error } = useFetch();
-
-  useEffect(() => {
-    async function loadTweets() {
-      const response = await fetchData(`${BACK_URL}/tweets`, {
-        method: "GET",
-      });
-      setTweets(response as Tweet[]);
-    }
-
-    loadTweets();
-  }, [fetchData]);
-
+export default function TweetsList({
+  tweets,
+  loading,
+  error,
+}: TweetsListProps) {
   if (loading) return <p>Loading....</p>;
   if (error) return <p>Issue at loading data</p>;
   return (

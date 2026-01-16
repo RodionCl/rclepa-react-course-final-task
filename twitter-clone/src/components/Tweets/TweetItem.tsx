@@ -12,7 +12,10 @@ export default function TweetItem({ author, text }: TweetItemProps) {
       <UserAvatar userName={author} />
       <div>
         <p className={styles.tweetUser}>{author}</p>
-        <p className={styles.tweetText}>{text}</p>
+        <p
+          className={styles.tweetText}
+          dangerouslySetInnerHTML={{ __html: text }}
+        ></p>
       </div>
     </li>
   );

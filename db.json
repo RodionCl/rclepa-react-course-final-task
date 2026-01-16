@@ -14,6 +14,46 @@
       "id": "3",
       "author_id": "ameliawarner",
       "text": "Describe your relationship with JavaScript with one word."
+    },
+    {
+      "id": "89d7",
+      "author_id": "radu",
+      "text": "1231421"
+    },
+    {
+      "id": "d230",
+      "author_id": "radu",
+      "text": "1241242`"
+    },
+    {
+      "id": "5f5c",
+      "author_id": "radu",
+      "text": "12412413sdgs"
+    },
+    {
+      "id": "5e35",
+      "author_id": "radu",
+      "text": "2421412412"
+    },
+    {
+      "id": "ea1a",
+      "author_id": "radu",
+      "text": "afnafnjkajnfa"
+    },
+    {
+      "id": "4b8f",
+      "author_id": "radu",
+      "text": "afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21"
+    },
+    {
+      "id": "71e6",
+      "author_id": "radu",
+      "text": "afdafagfa"
+    },
+    {
+      "id": "8f48",
+      "author_id": "radu",
+      "text": "afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21afagsagagfd1312r21"
     }
   ],
   "users": [
@@ -37,6 +77,12 @@
       "email": "radu@gmail.com",
       "password": "123456787",
       "fullName": "Radu Radu"
+    },
+    {
+      "id": "Ion",
+      "email": "ion@gmail.com",
+      "password": "12345678",
+      "fullName": "Ion Ion"
     }
   ]
 }
