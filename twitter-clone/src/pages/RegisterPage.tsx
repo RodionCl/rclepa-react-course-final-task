@@ -10,17 +10,19 @@ import {
 } from "../utils/validators";
 import { useFetch } from "../hooks/useFetch";
 import { RegisterData, User } from "../interfaces/User";
+import { BACK_URL } from "../constants/config";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
   const { fetchData, loading, error } = useFetch();
 
   const form = useForm<RegisterData>(
-    { email: "", password: "", fullName: "" },
+    { email: "", password: "", fullName: "", username: "" },
     {
       email: validateEmail,
       password: validatePassword,
       fullName: validateFullName,
+      username: (value) => (!value ? "Username is required" : null),
     }
   );
 
@@ -31,14 +33,16 @@ export default function RegisterPage() {
     if (!form.isValid()) return;
 
     try {
-      const user = await fetchData<User, RegisterData>(
-        "http://localhost:3001/users",
-        {
-          method: "POST",
-          body: form.values,
-        }
-      );
-      console.log(user);
+      const body: User = {
+        id: form.values.username,
+        email: form.values.email,
+        password: form.values.password,
+        fullName: form.values.fullName,
+      };
+      const user = await fetchData<User, typeof body>(`${BACK_URL}/users`, {
+        method: "POST",
+        body,
+      });
 
       localStorage.setItem("user", JSON.stringify(user));
       navigate("/");
@@ -58,6 +62,17 @@ export default function RegisterPage() {
         </p>
       }
     >
+      <Input
+        name="username"
+        type="text"
+        placeholder="Username"
+        value={form.values.username}
+        onChange={form.handleChange}
+        onBlur={form.handleBlur}
+        error={form.errors.username ?? undefined}
+        touched={form.touched.username}
+      />
+
       <Input
         name="email"
         type="email"

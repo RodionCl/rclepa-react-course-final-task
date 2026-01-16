@@ -33,40 +33,10 @@
       "email": "ameliawarner@yahoo.com"
     },
     {
-      "id": "0553",
-      "email": "123@gmail.com",
-      "password": "12345678",
-      "fullName": "123"
-    },
-    {
-      "id": "e259",
-      "email": "1234@gmail.com",
-      "password": "12345678",
-      "fullName": "mkfadaklfkalf"
-    },
-    {
-      "id": "f861",
-      "email": "123412@gmail.com",
-      "password": "12345678",
-      "fullName": "123"
-    },
-    {
-      "id": "f27b",
-      "email": "1234121@gmail.com",
-      "password": "123123214141",
-      "fullName": "4131431415"
-    },
-    {
-      "id": "99fd",
-      "email": "1jrn1jk4@gmail.com",
-      "password": "kfbajfbabfk",
-      "fullName": "afjajfajfkafjnakf"
-    },
-    {
-      "id": "d8c1",
-      "email": "12124124123@gmail.com",
-      "password": "1231241124124",
-      "fullName": "1241241241"
+      "id": "radu",
+      "email": "radu@gmail.com",
+      "password": "123456787",
+      "fullName": "Radu"
     }
   ]
 }

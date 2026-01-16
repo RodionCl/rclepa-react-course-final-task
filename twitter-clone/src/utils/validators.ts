@@ -20,3 +20,10 @@ export function validateFullName(value: string): string | null {
   }
   return null;
 }
+
+export function validateNotEmpty(value: string): string | null {
+  if (value.length < 1) {
+    return "Required Input!";
+  }
+  return null;
+}
