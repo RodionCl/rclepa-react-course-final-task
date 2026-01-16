@@ -54,7 +54,7 @@ export default function LoginPage() {
       onSubmit={handleSubmit}
       footer={
         <p>
-          Already have an account? <Link to="/register">Sign up</Link>
+          Don't have an account? <Link to="/register">Sign up</Link>
         </p>
       }
     >
