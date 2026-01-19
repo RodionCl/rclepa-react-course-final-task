@@ -4,9 +4,9 @@ import TweetForm from "../components/TweetForm/TweetForm";
 import TweetsList from "../components/Tweets/TweetsList";
 import { BACK_URL } from "../constants/config";
 import { useFetch } from "../hooks/useFetch";
-import { getUser } from "../utils/user";
 import styles from "./Pages.module.css";
 import { Tweet } from "../utils/tweets";
+import { useUserData } from "../context/UserData/useUserData";
 
 export default function MainPage() {
   const { fetchData, loading } = useFetch();
@@ -16,6 +16,7 @@ export default function MainPage() {
     loading: loadingTweets,
     error: errorTweets,
   } = useFetch();
+  const { user } = useUserData();
 
   const loadTweets = useCallback(async () => {
     const response = await fetchTweets(`${BACK_URL}/tweets?_sort=-id`, {
@@ -31,7 +32,7 @@ export default function MainPage() {
   async function onSubmit(text: string) {
     await fetchData(`${BACK_URL}/tweets`, {
       method: "POST",
-      body: { author_id: getUser().id, text },
+      body: { author_id: user?.id, text },
     });
     await loadTweets();
   }

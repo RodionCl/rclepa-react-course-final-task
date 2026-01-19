@@ -7,18 +7,20 @@ import { FormEvent, useState } from "react";
 import AuthForm from "../components/AuthForm/AuthForm";
 import Input from "../components/Input/Input";
 import { BACK_URL } from "../constants/config";
+import { useUserData } from "../context/UserData/useUserData";
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { fetchData, loading, error } = useFetch();
+  const { fetchData, loading } = useFetch();
   const [loginError, setLoginError] = useState<string | null>(null);
+  const { setUser } = useUserData();
 
   const form = useForm<LoginData>(
     { username: "", password: "" },
     {
       username: validateNotEmpty,
       password: validateNotEmpty,
-    }
+    },
   );
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -31,7 +33,7 @@ export default function LoginPage() {
     try {
       const user = await fetchData<User, LoginData>(
         `${BACK_URL}/users/${form.values.username}`,
-        { method: "GET" }
+        { method: "GET" },
       );
 
       if (user.password !== form.values.password) {
@@ -39,7 +41,7 @@ export default function LoginPage() {
         return;
       }
 
-      localStorage.setItem("user", JSON.stringify(user));
+      setUser(user);
       navigate("/");
     } catch (err) {
       console.error(err);
@@ -83,7 +85,6 @@ export default function LoginPage() {
       {loginError && (
         <p style={{ color: "#e53935", marginTop: 4 }}>{loginError}</p>
       )}
-      {error && <p style={{ color: "#e53935", marginTop: 4 }}>{error}</p>}
     </AuthForm>
   );
 }

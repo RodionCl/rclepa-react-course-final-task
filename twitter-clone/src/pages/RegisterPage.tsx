@@ -11,10 +11,12 @@ import {
 import { useFetch } from "../hooks/useFetch";
 import { RegisterData, User } from "../interfaces/User";
 import { BACK_URL } from "../constants/config";
+import { useUserData } from "../context/UserData/useUserData";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
   const { fetchData, loading, error } = useFetch();
+  const { setUser } = useUserData();
 
   const form = useForm<RegisterData>(
     { email: "", password: "", fullName: "", username: "" },
@@ -23,7 +25,7 @@ export default function RegisterPage() {
       password: validatePassword,
       fullName: validateFullName,
       username: (value) => (!value ? "Username is required" : null),
-    }
+    },
   );
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -44,7 +46,7 @@ export default function RegisterPage() {
         body,
       });
 
-      localStorage.setItem("user", JSON.stringify(user));
+      setUser(user);
       navigate("/");
     } catch (error) {
       console.error("Error at registering: ", error);
