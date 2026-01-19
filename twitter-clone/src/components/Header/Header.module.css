@@ -1,0 +1,32 @@
+.header {
+  width: 100%;
+  background-color: #cbccd6;
+  display: flex;
+  justify-content: space-between;
+  padding: 23px 84px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brandTitle {
+  font-size: 24px;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.userName {
+  font-size: 24px;
+}
+
+.logOut {
+  background: none;
+  border: none;
+  cursor: pointer;
+}

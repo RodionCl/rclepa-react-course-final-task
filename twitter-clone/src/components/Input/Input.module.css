@@ -1,0 +1,28 @@
+.formInput {
+  border: 2px solid #42434b;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input {
+  border: 2px solid #42434b;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 28px;
+}
+
+.input.error {
+  border-color: #e53935;
+}
+
+.errorText {
+  color: #e53935;
+  font-size: 14px;
+}

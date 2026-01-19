@@ -1,0 +1,28 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.tweet {
+  border: 2px solid #42434b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  gap: 30px;
+}
+
+.tweetUser {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  margin-bottom: 6px;
+}
+
+.tweetText {
+  font-size: 22px;
+  margin: 0;
+  word-break: break-word;
+}
